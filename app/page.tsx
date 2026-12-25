@@ -1,35 +1,38 @@
-import { PortfolioShell } from "@/src/components/layout/portfolio-shell";
-import { About } from "@/src/components/portfolio/about";
-import { Achievements } from "@/src/components/portfolio/achievements";
-import { Contact } from "@/src/components/portfolio/contact";
-import { Education } from "@/src/components/portfolio/education";
-import { Experience } from "@/src/components/portfolio/experience";
-import { Footer } from "@/src/components/portfolio/footer";
-import { Introduction } from "@/src/components/portfolio/introduction";
-import { Projects } from "@/src/components/portfolio/projects";
-import { Skills } from "@/src/components/portfolio/skills";
+import { Footer } from "@/src/components/layout/footer";
+import { Navbar } from "@/src/components/layout/navbar";
+import { About } from "@/src/components/sections/about";
+import { Contact } from "@/src/components/sections/contact";
+import { EducationAchievements } from "@/src/components/sections/education-achievements";
+import { Experience } from "@/src/components/sections/experience";
+import { Hero } from "@/src/components/sections/hero";
+import { Projects } from "@/src/components/sections/projects";
+import { Skills } from "@/src/components/sections/skills";
+import { AmbientCanvas } from "@/src/components/ui/ambient-canvas";
 import { profileStructuredData } from "@/src/data/seo";
 
 export default function Home() {
   return (
-    <PortfolioShell>
+    <div className="relative min-h-screen bg-[var(--bg-canvas)] text-[var(--fg-primary)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(profileStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Introduction />
-      <div className="portfolio-content">
-        <About />
-        <Experience />
-        <Projects />
-        <Education />
-        <Skills />
-        <Achievements />
-        <Contact />
+      <AmbientCanvas />
+      <div className="relative z-10">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Projects />
+          <Experience />
+          <Skills />
+          <EducationAchievements />
+          <Contact />
+        </main>
         <Footer />
       </div>
-    </PortfolioShell>
+    </div>
   );
 }

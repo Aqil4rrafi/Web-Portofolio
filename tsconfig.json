@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": [
       "dom",
       "dom.iterable",
@@ -14,9 +14,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "types": [
-      "node",
-      "@cloudflare/workers-types",
-      "vinext/types"
+      "node"
     ],
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -44,8 +42,6 @@
   "exclude": [
     "node_modules",
     ".next",
-    ".vinext",
-    ".wrangler",
-    "dist"
+    "out"
   ]
 }

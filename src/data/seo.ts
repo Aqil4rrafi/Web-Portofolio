@@ -2,9 +2,8 @@ import { portfolio, WEBSITE_URL } from "./portfolio";
 
 const { profile } = portfolio;
 
-export const siteTitle = `${profile.name} — Portfolio & Digital CV`;
-export const siteDescription =
-  `${profile.name}, Electrical Engineering student at Universitas Gadjah Mada (UGM). Explore projects, experience, and skills in IoT, AI, and web development.`;
+export const siteTitle = `${profile.name}: Electrical Engineering, IoT & AI Portfolio`;
+export const siteDescription = `${profile.name}, Electrical Engineering student at Universitas Gadjah Mada (UGM). Review real-time IoT telemetry, computer vision, avionics GCS, and full-stack web projects.`;
 
 export const profileStructuredData = {
   "@context": "https://schema.org",
@@ -18,6 +17,7 @@ export const profileStructuredData = {
     "@type": "Person",
     "@id": `${WEBSITE_URL}#person`,
     name: profile.name,
+    alternateName: profile.handle,
     url: WEBSITE_URL,
     image: new URL(profile.image, WEBSITE_URL).href,
     description: profile.introduction,

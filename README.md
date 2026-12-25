@@ -1,60 +1,69 @@
-# Digital CV — Aqila Kresna Arrafi
+# Aqila Kresna Arrafi — Portfolio
 
-A monochrome personal portfolio built with Next.js. The interface combines a documentation-style navigation shell with editorial section layouts for experience, projects, education, skills, achievements, and contact details.
+Personal engineering portfolio redesigned with a **Vercel Geist** visual system (Dark Mode default with Light Mode toggle), built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-## Edit portfolio content
+Live domain: [`https://www.kresnarrafi.my.id/`](https://www.kresnarrafi.my.id/)
 
-All profile and CV content lives in:
+## Structure
 
 ```text
-src/data/portfolio.ts
+app/
+  layout.tsx        # Geist & Geist Mono fonts, SEO metadata, zero-FOUC theme script
+  page.tsx          # Main page composition + JSON-LD structured data
+  globals.css       # Vercel Geist dark/light tokens, grid, spotlight & reveal animations
+  robots.ts         # Static robots.txt generator
+  sitemap.ts        # Static sitemap.xml generator
+src/
+  data/
+    portfolio.ts    # Single source of truth for profile, photos, experience, projects & CV data
+    seo.ts          # Metadata & ProfilePage structured data
+  components/
+    layout/         # Navbar (scrollspy + ⌘K search) & Footer
+    sections/       # Hero, About (+ Bento Gallery), Experience, Projects (+ previews), Skills, Education & Contact
+    ui/             # Reveal, SpotlightCard, GridCrosshairs, ThemeToggle, CommandPalette, PhotoLightbox, CopyEmailButton
+public/
+  photos/           # Curated portraits and campus/lab photography
+  projects/         # Browser hero previews & hardware CAD renders
+  cv/               # Downloadable PDF CV
+  og.png            # OpenGraph preview image
+scripts/
+  deploy-vps.sh     # Static export build + rsync deploy to VPS Nginx
 ```
 
-Update that file to change identity details, navigation labels, experience, projects, education, skills, achievements, social links, and search results. UI components consume the same data source automatically.
-
-## Local development
+## Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
-
-Then open the local address printed by Next.js.
 
 ## Validation
 
 ```bash
-npm run lint
-npm run build
+pnpm typecheck
+pnpm lint
+pnpm build:export
 ```
 
-## Search visibility
+## Deploy to VPS
 
-The canonical website is `https://www.kresnarrafi.my.id/`, defined by
-`WEBSITE_URL` in `src/data/portfolio.ts`. Metadata, social previews, the
-`ProfilePage`/`Person` structured data, `robots.txt`, and `sitemap.xml` use this
-address. The sitemap lists the homepage; section anchors are not separate pages.
+The live site is served statically by Nginx at `/var/www/kresnarrafi.my.id` on `191.222.39.231` (SSH port `20184`, key `~/.ssh/kresna-vps`).
 
-After deploying these changes to Vercel:
+Using the included script:
 
-1. Check that `/robots.txt` and `/sitemap.xml` both return HTTP 200 on the live
-   domain, and that the homepage canonical points to the address above.
-2. Set `www.kresnarrafi.my.id` as the primary domain in Vercel and redirect
-   `kresnarrafi.my.id` to it. If older portfolio domains serve the same content,
-   redirect them to the canonical domain where possible.
-3. Add the `kresnarrafi.my.id` domain property in
-   [Google Search Console](https://search.google.com/search-console) and verify
-   ownership using the DNS TXT record provided by Google. Alternatively, add the
-   exact `https://www.kresnarrafi.my.id/` URL-prefix property, choose HTML-tag
-   verification, and set `GOOGLE_SITE_VERIFICATION` in Vercel to the tag's
-   `content` value only, then redeploy before verifying.
-4. Submit `https://www.kresnarrafi.my.id/sitemap.xml` under Sitemaps. Inspect the
-   homepage URL, test the live URL, and request indexing. Check Google's selected
-   canonical and indexing status after it has been processed.
-5. Link to the canonical website from your LinkedIn profile and other profiles
-   you own, using the same full name: Aqila Kresna Arrafi.
+```bash
+pnpm deploy:vps
+```
 
-Search Console ownership cannot be verified with source code alone. Google
-controls indexing and ranking; these changes do not guarantee first place.
-See Google's [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
-and [recrawling guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+Or run the steps directly:
+
+```bash
+PORTFOLIO_STATIC_EXPORT=1 pnpm build
+rsync -avz --delete -e "ssh -i ~/.ssh/kresna-vps -p 20184" out/ aqil4rrafi@191.222.39.231:~/out/
+ssh -t -i ~/.ssh/kresna-vps -p 20184 aqil4rrafi@191.222.39.231 \
+  "sudo rsync -a --delete --chown=root:root --chmod=D755,F644 --exclude='.*' ~/out/ /var/www/kresnarrafi.my.id/"
+```
+
+## Editing Content
+
+Update [`src/data/portfolio.ts`](src/data/portfolio.ts) to edit profile info, photos, experience, projects, skills, education, achievements, or search records.

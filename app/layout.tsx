@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { portfolio, WEBSITE_URL } from "@/src/data/portfolio";
 import { siteDescription, siteTitle } from "@/src/data/seo";
 import "./globals.css";
 
-const bodyFont = Source_Sans_3({
-  variable: "--font-body",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const displayFont = Source_Serif_4({
-  variable: "--font-display",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
+
+const prefsInitScript = `(() => {
+  try {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    const savedMotion = localStorage.getItem("portfolio-motion");
+    document.documentElement.dataset.motion = savedMotion === "paused" ? "paused" : "running";
+  } catch {
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.dataset.motion = "running";
+  }
+})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
@@ -40,7 +54,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1733,
         height: 907,
-        alt: "Aqila Kresna Arrafi — Electrical Engineering Student and IoT & AI Enthusiast",
+        alt: "Aqila Kresna Arrafi: Electrical Engineering, IoT & AI Portfolio",
       },
     ],
   },
@@ -58,12 +72,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${bodyFont.variable} ${displayFont.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      data-theme="dark"
+      data-motion="running"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: prefsInitScript }} />
+      </head>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
