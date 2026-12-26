@@ -25,6 +25,8 @@ export type ResumeEntry = {
   highlights: string[];
   skills?: string[];
   current?: boolean;
+  websiteUrl?: string;
+  websiteLabel?: string;
 };
 
 export type ProjectCategory = "web-iot" | "ai-vision" | "hardware-product";
@@ -532,6 +534,8 @@ export const portfolio = {
       period: "Aug 2026 to Present",
       location: "Yogyakarta",
       current: true,
+      websiteUrl: "https://teknikfair.com/",
+      websiteLabel: "teknikfair.com",
       description:
         "Leading the IT subdivision building the Teknik Fair 2026 platform across its public landing page, participant portal, and admin operations dashboard.",
       highlights: [
@@ -562,6 +566,8 @@ export const portfolio = {
       organization: "PIONIR Gadjah Mada 2026",
       period: "Mar 2026 to Aug 2026",
       location: "Yogyakarta",
+      websiteUrl: "https://pionirgadjahmada26.vercel.app/2026",
+      websiteLabel: "pionirgadjahmada26.vercel.app/2026",
       description:
         "Engineered responsive front-end interfaces and interactive 3D web experiences for UGM's flagship new-student orientation platform.",
       highlights: [
@@ -577,6 +583,8 @@ export const portfolio = {
       organization: "Website Development Technocorner 2026",
       period: "Dec 2025 to Jul 2026",
       location: "Yogyakarta",
+      websiteUrl: "https://technocorner26-frontend.vercel.app/",
+      websiteLabel: "technocorner26-frontend.vercel.app",
       description:
         "Delivered responsive, high-performance event web pages for Technocorner 2026 in collaboration with design and backend teams.",
       highlights: [
@@ -591,6 +599,8 @@ export const portfolio = {
       organization: "Website Development NESCO 2026",
       period: "Dec 2025 to Jun 2026",
       location: "Yogyakarta",
+      websiteUrl: "https://nescougm2026.vercel.app/",
+      websiteLabel: "nescougm2026.vercel.app",
       description:
         "Built and maintained participant-facing web interfaces for the National Electrical Engineering Competition (NESCO 2026).",
       highlights: [
@@ -892,6 +902,7 @@ export const searchRecords: SearchRecord[] = [
       item.description,
       item.highlights.join(" "),
       item.skills?.join(" "),
+      item.websiteLabel,
     ]
       .filter(Boolean)
       .join(" "),

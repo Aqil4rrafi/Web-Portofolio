@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe } from "lucide-react";
 import { useState } from "react";
 import { portfolio } from "@/src/data/portfolio";
 import { GlassCard } from "@/src/components/ui/glass-card";
@@ -30,12 +30,7 @@ export function Experience() {
             return (
               <MotionReveal key={entry.id} variant="slide-up" delay={idx * 55}>
                 <GlassCard id={`experience-${entry.id}`} className="rounded-2xl">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenRoleId(isOpen ? null : entry.id)}
-                    className="grid w-full items-center gap-3 px-6 py-6 text-left md:grid-cols-[240px_1fr_auto] md:gap-8 sm:px-8"
-                  >
+                  <div className="grid w-full items-start gap-4 px-6 py-6 md:grid-cols-[240px_1fr_auto] md:items-center md:gap-8 sm:px-8">
                     <div>
                       <time className="block text-sm font-medium text-[var(--fg-primary)]">
                         {entry.period}
@@ -52,9 +47,27 @@ export function Experience() {
                       <p className="mt-1 text-[15px] leading-relaxed text-[var(--fg-secondary)]">
                         {entry.description}
                       </p>
+                      {entry.websiteUrl && entry.websiteLabel && (
+                        <a
+                          href={entry.websiteUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="glass-panel-soft mt-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full px-4 text-sm font-medium text-[var(--fg-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--glass-bg-hover)] active:scale-95"
+                        >
+                          <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span className="truncate">{entry.websiteLabel}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-label={`${isOpen ? "Hide" : "Show"} details for ${entry.title}`}
+                      onClick={() => setOpenRoleId(isOpen ? null : entry.id)}
+                      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--fg-primary)] active:scale-95"
+                    >
                       <span>{isOpen ? "Hide" : "Details"}</span>
                       <ChevronDown
                         aria-hidden="true"
@@ -62,8 +75,8 @@ export function Experience() {
                           isOpen ? "rotate-180 text-[var(--fg-primary)]" : ""
                         }`}
                       />
-                    </div>
-                  </button>
+                    </button>
+                  </div>
 
                   <div className="accordion-panel" data-open={isOpen}>
                     <div>
